@@ -1,12 +1,11 @@
 // Единый источник данных для RU и EN версий резюме.
-// Чтобы добавить конкретные метрики/цифры после утверждения структуры,
-// достаточно отредактировать строки в массивах bullets/about ниже — верстка подстроится автоматически.
+// После правок запустите `node build.mjs`, чтобы обновить статические index.html и en/index.html.
 
 window.RESUME_CONTENT = {
   ru: {
     meta: {
       title: "Никита Быков — Senior Data Analyst",
-      description: "Никита Быков — Senior Data Analyst. Продуктовая и BI-аналитика, прогнозирование и витрины данных."
+      description: "Никита Быков — Senior Data Analyst. Аналитика продукта, прогнозирование, BI-системы и внутренние веб-инструменты."
     },
     ui: {
       printLabel: "Скачать PDF",
@@ -21,9 +20,7 @@ window.RESUME_CONTENT = {
     header: {
       name: "Никита Быков",
       role: "Senior Data Analyst",
-      tagline: "Продуктовая и BI-аналитика, прогнозирование и витрины данных — от постановки задачи до бизнес-решений.",
-      printSummary:
-        "Аналитик данных с опытом в стриминге, электронной коммерции и спортивной аналитике. Специализируюсь на экономике продукта, прогнозировании, аналитических витринах и BI-системах от постановки задачи до бизнес-решений.",
+      tagline: "Аналитика продукта, прогнозирование, BI-системы и внутренние веб-инструменты",
       contacts: [
         { key: "github", label: "GitHub", text: "github.com/n-bykoff", href: "https://github.com/n-bykoff" },
         { key: "linkedin", label: "LinkedIn", text: "linkedin.com/in/n-bykoff", href: "https://www.linkedin.com/in/n-bykoff/" },
@@ -40,23 +37,25 @@ window.RESUME_CONTENT = {
     },
     about: [
       [
-        { text: "Аналитик данных с опытом в стриминге, электронной коммерции и спортивной аналитике. Занимаюсь задачами на стыке экономики продукта, прогнозирования и инженерии данных — от формулировки методологии и сборки витрин до регулярных отчётов и BI-систем." }
+        { text: "Аналитик данных с физтех-базой (" },
+        { text: "МФТИ", highlight: true },
+        { text: ") и опытом в стриминге, электронной коммерции и спортивной аналитике. Не ограничиваюсь SQL-исследованиями — довожу аналитику до продакшн-витрин (ClickHouse, PostgreSQL, Airflow), BI-систем и полноценных веб-инструментов (FastAPI, React) без зависимости от команды разработки." }
       ],
       [
         { text: "Сейчас отвечаю за аналитику контента в " },
         { text: "Okko", highlight: true },
-        { text: ". До этого занимался B2B-аналитикой в " },
+        { text: ". До этого работал с B2B-продуктом в " },
         { text: "Яндекс Маркете", highlight: true },
         { text: " и качеством логистики в " },
         { text: "Ozon Global", highlight: true },
-        { text: ", пройдя путь от стажёра до аналитика." }
+        { text: ", где вырос от стажёра до аналитика." }
       ],
       [
-        { text: "Вне основной работы развиваю BI-экосистему " },
+        { text: "Вне основной работы веду проектный BI-консалтинг для " },
         { text: "ФК «Динамо» Москва", highlight: true },
-        { text: " (Yandex DataLens, PostgreSQL, Airflow), делаю собственную платформу для сквоша — " },
+        { text: " (дашборды и скаутинг-платформа), развиваю собственную платформу для сквоша — " },
         { text: "Сквош Субботник", href: "https://squashsubbotnik.ru" },
-        { text: " и собираю аналитические и CV-инструменты для спорта." }
+        { text: " и делаю CV-инструменты для анализа матчей." }
       ]
     ],
     experience: [
@@ -67,11 +66,11 @@ window.RESUME_CONTENT = {
         context: "Команда аналитики контента",
         badge: "",
         bullets: [
-          "Спроектировал и довёл до регулярного использования систему оценки эффективности инвестиций в контент: разработал методологию, единые витрины и многоступенчатую связку каталога с финансовым учётом (включая LLM-мэтчинг с контрольной валидацией).",
-          "Проводил экономическую оценку партнёрских и премиальных подписок: раскладывал вклад в привлечение и удержание, выявлял пересечения прав и зоны неэффективных затрат для поддержки решений по условиям контрактов.",
-          "Разрабатывал модели долгосрочного и оперативного прогнозирования смотрения и аудитории (иерархические байесовские модели, градиентный бустинг CatBoost и прозрачные бейзлайны для ML-команды).",
-          "Перевёл ключевую регулярную отчётность с разрозненных legacy-скриптов на документированные витрины ClickHouse и Apache Airflow, кратно ускорил тяжёлые расчёты и устранил скрытые расхождения в данных.",
-          "Проводил продуктовые и аудиторные исследования: оценивал кросс-промо кампании в спортивных трансляциях, влияние обложек на конверсию в просмотр, сегментацию аудитории и гало-эффект франшиз."
+          "Спроектировал и перевёл в регулярный процесс систему оценки эффективности инвестиций в контент: разработал единую методологию, аналитические витрины и связку каталога с финансовым учётом на когорте 16 000+ тайтлов.",
+          "Проводил экономическую оценку партнёрских и премиальных подписок: раскладывал вклад в привлечение и удержание, выявил пересечения прав (до двух третей смотрения по одному из контрактов) и зоны неэффективных затрат; исследовал кросс-промо в спортивных трансляциях, влияние обложек и гало-эффект франшиз.",
+          "Разрабатывал модели долгосрочного (до 5 лет) и оперативного прогнозирования смотрения и аудитории: иерархическая байесовская модель снизила MAPE на 33% и подняла покрытие интервалов с 39% до 74%, а прозрачный статистический бейзлайн на 360+ тайтлах стал ориентиром для ML-команды (CatBoost).",
+          "Перевёл ключевую регулярную отчётность с legacy-скриптов на документированные витрины ClickHouse и Apache Airflow, ускорил тяжёлый расчёт витрины смотрения почти в 10 раз (с 54 до 5,5 мин) и устранил скрытые расхождения в источниках.",
+          "Разработал внутренний веб-инструмент Superset Migrator (REST API Apache Superset, проверка совместимости типов ClickHouse через sqlglot, dry-run SQL и откат снапшотов), который кратно ускорил массовые правки и миграции дашбордов для BI-команды."
         ],
         stack: ["SQL", "ClickHouse", "Python", "Apache Airflow", "Apache Superset", "A/B Testing", "CatBoost"]
       },
@@ -82,8 +81,9 @@ window.RESUME_CONTENT = {
         context: "Команда аналитики B2B",
         badge: "",
         bullets: [
-          "Анализ и внедрение улучшений в партнёрский API и интеграции с внешними торговыми площадками.",
-          "Управление показателями качества продавцов, мониторинг продуктовых метрик и проведение A/B-экспериментов."
+          "Исследовал воронку онбординга селлеров (регистрация, заполнение профиля и карточек товаров): выявлял узкие места на шагах воронки и оценивал влияние продуктовых изменений на доходимость и заполняемость карточек.",
+          "Оценивал востребованность партнёрских API-инструментов среди продавцов и эффективность загрузки карточек с других маркетплейсов, формировал рекомендации по развитию интеграций.",
+          "Анализировал показатели качества продавцов, мониторил ключевые B2B-метрики и оценивал продуктовые доработки через A/B-эксперименты."
         ],
         stack: ["SQL", "ClickHouse", "A/B Testing", "Yandex DataLens"]
       },
@@ -94,9 +94,9 @@ window.RESUME_CONTENT = {
         context: "Отдел качества Ozon Global · Стажёр-аналитик данных → Аналитик данных → Аналитик",
         badge: "",
         bullets: [
-          "Разработка и внедрение процессов обеспечения качества и контроля ключевых логистических метрик.",
-          "Оптимизация логистических процессов и оценка продуктовых изменений с помощью A/B-тестирования.",
-          "Анализ логистических показателей и продаж продавцов, разработка регулярных дашбордов и отчётности."
+          "Проанализировал и оптимизировал настройки логистики в кабинете продавца — совместная работа с продуктом позволила сократить средние сроки доставки Ozon Global на 7 дней.",
+          "Построил систему регулярной отчётности по качеству и логистике продавцов в Tableau, разработал сегментацию селлеров для контроля ключевых метрик.",
+          "Создал внутренние аналитические инструменты для операционистов команды качества и оценивал внедрение логистических и продуктовых изменений через A/B-тестирование."
         ],
         stack: ["Python", "SQL", "Vertica", "PostgreSQL", "Tableau", "A/B Testing"]
       },
@@ -107,8 +107,8 @@ window.RESUME_CONTENT = {
         context: "Финансовые данные",
         badge: "",
         bullets: [
-          "Разработка скрапинга и парсинга данных Комиссии по ценным бумагам и биржам США (SEC).",
-          "Проектирование реляционной базы данных в PostgreSQL для хранения и последующего анализа собранных данных."
+          "Разработал пайплайны скрапинга и парсинга финансовой отчётности Комиссии по ценным бумагам и биржам США (SEC).",
+          "Спроектировал реляционную базу данных в PostgreSQL для хранения и аналитической обработки собранных данных."
         ],
         stack: ["Python", "Selenium", "PostgreSQL"]
       }
@@ -117,58 +117,39 @@ window.RESUME_CONTENT = {
       {
         title: "ФК «Динамо» Москва",
         period: "Мар 2026 — н.в.",
-        badge: "Консалтинг",
-        role: "BI-аналитик / разработчик BI",
+        badge: "Проектный консалтинг",
+        role: "BI-аналитик / разработчик BI · Вне основной работы",
         linkText: "",
         href: "",
         bullets: [
-          "Разработка и развитие экосистемы дашбордов в Yandex DataLens: KPI клуба в сравнении с ведущими клубами лиги, билетная аналитика и прогнозирование посещаемости, скаутинг, послематчевые и медицинские отчёты, продажи и CRM.",
-          "Разработка с нуля веб-платформы для селекционной службы (React, FastAPI, PostgreSQL, Docker): поиск и сравнение игроков на данных Wyscout, SkillCorner, VAEP и Transfermarkt, профили игроков, воронка кандидатов, шортлисты и отчёты скаутов.",
-          "Проектирование аналитических витрин в PostgreSQL поверх спортивного озера данных и зеркал CRM и интернет-магазина, оркестрация обновлений в Apache Airflow.",
-          "Автоматизация сборки, резервного копирования и переноса дашбордов на self-hosted DataLens через Python и API; создание единой дизайн-системы кастомных JS/SVG-виджетов."
+          "Разработал и развиваю экосистему из 15+ дашбордов в Yandex DataLens: KPI клуба в сравнении с топ-6 РПЛ, билетная аналитика и прогнозирование посещаемости, скаутинг, послематчевые и медицинские отчёты, продажи и CRM.",
+          "Спроектировал и разработал с нуля веб-платформу для селекционной службы (React, FastAPI, PostgreSQL, Docker): поиск и сравнение игроков на данных Wyscout, SkillCorner, VAEP и Transfermarkt, профили игроков, воронка кандидатов, шортлисты и отчёты скаутов.",
+          "Построил аналитические витрины в PostgreSQL поверх спортивного озера данных и зеркал CRM/интернет-магазина с оркестрацией обновлений в Apache Airflow.",
+          "Автоматизировал сборку, резервное копирование и перенос дашбордов на self-hosted DataLens через Python и API; создал единую дизайн-систему кастомных JS/SVG-виджетов."
         ],
         stack: ["Yandex DataLens", "PostgreSQL", "Apache Airflow", "Python", "FastAPI", "React", "SQL"]
       },
       {
         title: "Сквош Субботник",
-        period: "2023 — н.в.",
+        period: "Pet-продукт",
+        badge: "",
         role: "Product & Full-stack",
         linkText: "squashsubbotnik.ru",
         href: "https://squashsubbotnik.ru",
         description:
-          "Платформа для сквоша: бэкенд (FastAPI, PostgreSQL, Redis), веб-приложение и админ-панель (React), турнирный движок, рейтинговая и прогнозная модель матчей, аналитика посещаемости и удержания.",
+          "Платформа для сквоша: бэкенд (FastAPI, PostgreSQL, Redis), веб-приложение и админ-панель (React), турнирный движок, аналитика посещаемости и удержания, а также рейтинговая и прогнозная модель (точность прогноза матчей 82% против 60% у базового посева на турнире с 345 участниками).",
         stack: ["FastAPI", "React", "PostgreSQL", "Redis"]
       },
       {
         title: "Racket Vision",
         period: "Pet-проект",
+        badge: "",
         role: "Computer Vision",
         linkText: "",
         href: "",
         description:
           "Инструмент компьютерного зрения для анализа видео сквош-матчей: трекинг мяча, игроков и типов ударов, веб-интерфейс для разбора игровых эпизодов.",
         stack: ["Python", "Computer Vision", "Web UI"]
-      },
-      {
-        title: "Digital Scouting",
-        period: "Сен 2022 — дек 2022",
-        badge: "Проектная работа",
-        role: "Data Analyst · Футбольная аналитика",
-        linkText: "",
-        href: "",
-        description:
-          "Исследование корреляции между зарплатами футболистов и уровнем их игры на данных спортивной статистики.",
-        stack: ["Python", "SQL", "Google API"]
-      },
-      {
-        title: "FPL Analytics",
-        period: "Pet-проект",
-        role: "Sports Analytics",
-        linkText: "",
-        href: "",
-        description:
-          "Модель ожидаемых очков и оптимизатор состава для Fantasy Premier League на данных официального API и исторической статистики.",
-        stack: ["Python", "PostgreSQL", "Optimization"]
       }
     ],
     skills: [
@@ -178,7 +159,7 @@ window.RESUME_CONTENT = {
       },
       {
         group: "Аналитика и ML",
-        items: ["Python", "pandas / NumPy / SciPy", "A/B Testing", "Прогнозирование", "CatBoost", "LLM-пайплайны"]
+        items: ["Python", "pandas / NumPy / SciPy", "A/B Testing", "Прогнозирование", "Байесовское моделирование", "CatBoost", "LLM-пайплайны"]
       },
       {
         group: "BI и оркестрация",
@@ -214,7 +195,7 @@ window.RESUME_CONTENT = {
   en: {
     meta: {
       title: "Nikita Bykov — Senior Data Analyst",
-      description: "Nikita Bykov — Senior Data Analyst. Product & BI analytics, forecasting, and analytical data marts."
+      description: "Nikita Bykov — Senior Data Analyst. Product & BI analytics, forecasting, data marts, and internal web tools."
     },
     ui: {
       printLabel: "Save PDF",
@@ -229,9 +210,7 @@ window.RESUME_CONTENT = {
     header: {
       name: "Nikita Bykov",
       role: "Senior Data Analyst",
-      tagline: "Product & BI analytics, forecasting, and analytical data marts — turning data into business decisions.",
-      printSummary:
-        "Data Analyst with experience across streaming, e-commerce, and sports analytics. Focused on product economics, forecasting, analytical data marts, and BI systems from scoping to business decisions.",
+      tagline: "Product & BI analytics, forecasting, data marts, and internal web tools",
       contacts: [
         { key: "github", label: "GitHub", text: "github.com/n-bykoff", href: "https://github.com/n-bykoff" },
         { key: "linkedin", label: "LinkedIn", text: "linkedin.com/in/n-bykoff", href: "https://www.linkedin.com/in/n-bykoff/" },
@@ -248,7 +227,9 @@ window.RESUME_CONTENT = {
     },
     about: [
       [
-        { text: "Data Analyst with experience across streaming, e-commerce, and sports analytics. Focused on the intersection of product economics, forecasting, and data engineering — from methodology design and data mart architecture to production BI systems." }
+        { text: "Data Analyst with a physics & math background (" },
+        { text: "MIPT", highlight: true },
+        { text: ") and experience across streaming, e-commerce, and sports analytics. Beyond ad-hoc SQL, I take analytics all the way to production data marts (ClickHouse, PostgreSQL, Airflow), BI ecosystems, and internal web apps (FastAPI, React) without depending on engineering teams." }
       ],
       [
         { text: "Currently leading content analytics initiatives at " },
@@ -260,11 +241,11 @@ window.RESUME_CONTENT = {
         { text: ", growing from intern to analyst." }
       ],
       [
-        { text: "Outside my main role, I build a club-wide BI ecosystem for " },
+        { text: "Outside my main role, I provide part-time BI consulting for " },
         { text: "FC Dynamo Moscow", highlight: true },
-        { text: " (Yandex DataLens, PostgreSQL, Airflow), develop my own squash platform — " },
+        { text: " (dashboards and a scouting web platform), build my own squash platform — " },
         { text: "Squash Subbotnik", href: "https://squashsubbotnik.ru" },
-        { text: ", and work on sports analytics and computer vision side projects." }
+        { text: ", and develop computer vision tools for match analysis." }
       ]
     ],
     experience: [
@@ -275,11 +256,11 @@ window.RESUME_CONTENT = {
         context: "Content Analytics Team",
         badge: "",
         bullets: [
-          "Designed and scaled an end-to-end content investment efficiency framework: built the methodology, unified analytical marts, and multi-stage catalog-to-accounting matching (combining deterministic rules and validated LLM resolution).",
-          "Evaluated partner and premium subscription economics: quantified acquisition and retention contribution, uncovered rights overlaps and cost inefficiencies to support contract renewal decisions.",
-          "Built long-term and in-flight viewership and audience forecasting models (hierarchical Bayesian models, CatBoost gradient boosting, and transparent statistical baselines for the ML team).",
-          "Migrated core recurring content reporting from legacy scripts to documented ClickHouse and Apache Airflow data marts, significantly accelerated heavy analytical queries, and resolved silent pipeline data discrepancies.",
-          "Conducted product and audience research: evaluated cross-promo campaigns in live sports broadcasts, cover art impact on view conversion, viewing segmentation, and franchise halo effects."
+          "Designed and scaled a recurring content investment efficiency framework: built unified analytical methodology, data marts, and automated catalog-to-accounting linkage across 16,000+ titles.",
+          "Evaluated partner and premium subscription economics: quantified acquisition and retention contribution, uncovered rights overlaps (up to two-thirds of viewing on a key contract) and cost inefficiencies; ran product studies on sports cross-promo, cover art impact, and franchise halo effects.",
+          "Built long-term (up to 5-year) and in-flight viewership and audience forecasting models: a hierarchical Bayesian model reduced MAPE by 33% and raised interval coverage from 39% to 74%, while a transparent statistical baseline across 360+ titles set the benchmark for the ML team (CatBoost).",
+          "Migrated core recurring reporting from legacy scripts to documented ClickHouse and Apache Airflow marts, accelerating heavy viewing mart computations nearly 10x (54 min to 5.5 min) and resolving silent data discrepancies.",
+          "Built an internal web tool, Superset Migrator (Apache Superset REST API, ClickHouse type checks via sqlglot, SQL dry-run, and one-click snapshot rollback), dramatically speeding up bulk dashboard edits and dataset migrations for the BI team."
         ],
         stack: ["SQL", "ClickHouse", "Python", "Apache Airflow", "Apache Superset", "A/B Testing", "CatBoost"]
       },
@@ -290,8 +271,9 @@ window.RESUME_CONTENT = {
         context: "B2B Analytics Team",
         badge: "",
         bullets: [
-          "Analyzed and drove improvements across partner APIs and integrations with external marketplaces.",
-          "Managed seller quality KPIs, monitored core product metrics, and ran A/B experiments."
+          "Analyzed the seller onboarding funnel (registration, profile setup, and catalog listing): identified drop-off bottlenecks and measured the impact of product changes on completion and listing quality.",
+          "Evaluated seller adoption of partner API tools and cross-marketplace catalog import flows, driving product improvements for external integrations.",
+          "Monitored seller quality KPIs and core B2B metrics, evaluating feature rollouts through A/B experiments."
         ],
         stack: ["SQL", "ClickHouse", "A/B Testing", "Yandex DataLens"]
       },
@@ -302,9 +284,9 @@ window.RESUME_CONTENT = {
         context: "Ozon Global Quality Dept · Data Analyst Intern → Data Analyst → Analyst",
         badge: "",
         bullets: [
-          "Designed and implemented quality assurance workflows and monitoring for core logistics metrics.",
-          "Optimized logistics operations and evaluated product changes through A/B testing.",
-          "Analyzed logistics performance and seller sales metrics, building recurring dashboards and management reporting."
+          "Analyzed and helped optimize seller logistics settings, reducing average Ozon Global delivery times by 7 days.",
+          "Built recurring seller quality and logistics reporting in Tableau and designed seller segmentation to prioritize quality operations.",
+          "Developed internal analytical tools for quality operations specialists and evaluated logistics and product changes via A/B testing."
         ],
         stack: ["Python", "SQL", "Vertica", "PostgreSQL", "Tableau", "A/B Testing"]
       },
@@ -325,13 +307,13 @@ window.RESUME_CONTENT = {
       {
         title: "FC Dynamo Moscow",
         period: "Mar 2026 — Present",
-        badge: "Consulting",
-        role: "BI Analyst & BI Developer",
+        badge: "Part-time Consulting",
+        role: "BI Analyst & BI Developer · Part-time",
         linkText: "",
         href: "",
         bullets: [
-          "Designed and delivered an ecosystem of Yandex DataLens dashboards: club KPIs benchmarked against leading league peers, ticketing analytics and attendance forecasting, scouting, post-match and medical reports, merchandise sales, and CRM.",
-          "Built an end-to-end web platform for the scouting department (React, FastAPI, PostgreSQL, Docker): player search and comparison on Wyscout, SkillCorner, VAEP, and Transfermarkt data, player profiles, candidate pipelines, shortlists, and scout reports.",
+          "Built and maintain an ecosystem of 15+ Yandex DataLens dashboards: club KPIs benchmarked against top-6 league peers, ticketing analytics and attendance forecasting, scouting, post-match and medical reports, merchandise sales, and CRM.",
+          "Designed and built an end-to-end web platform for the scouting department (React, FastAPI, PostgreSQL, Docker): player search and comparison on Wyscout, SkillCorner, VAEP, and Transfermarkt data, player profiles, candidate pipelines, shortlists, and scout reports.",
           "Architected PostgreSQL analytical marts on top of the sports data lake and federated CRM/e-commerce mirrors, orchestrated via Apache Airflow.",
           "Automated dashboard provisioning, backups, and migration to self-hosted DataLens via Python and APIs; established a shared design system for custom JS/SVG widgets."
         ],
@@ -339,44 +321,25 @@ window.RESUME_CONTENT = {
       },
       {
         title: "Squash Subbotnik",
-        period: "2023 — Present",
+        period: "Own Product",
+        badge: "",
         role: "Product & Full-stack",
         linkText: "squashsubbotnik.ru",
         href: "https://squashsubbotnik.ru",
         description:
-          "Squash platform: backend (FastAPI, PostgreSQL, Redis), web app and admin panel (React), tournament engine, rating and match outcome forecasting model, plus club attendance and retention analytics.",
+          "Squash platform: backend (FastAPI, PostgreSQL, Redis), web app and admin panel (React), tournament engine, club attendance and retention analytics, plus a rating and match forecasting model (82% match prediction accuracy vs 60% baseline seeding in a 345-player tournament).",
         stack: ["FastAPI", "React", "PostgreSQL", "Redis"]
       },
       {
         title: "Racket Vision",
         period: "Side Project",
+        badge: "",
         role: "Computer Vision",
         linkText: "",
         href: "",
         description:
           "Computer vision tool for squash match video analysis: ball, player, and stroke-type tracking paired with a web interface for reviewing match episodes.",
         stack: ["Python", "Computer Vision", "Web UI"]
-      },
-      {
-        title: "Digital Scouting",
-        period: "Sep 2022 — Dec 2022",
-        badge: "Project",
-        role: "Data Analyst · Football Analytics",
-        linkText: "",
-        href: "",
-        description:
-          "Investigated the correlation between football players' salaries and on-pitch performance using sports statistics datasets.",
-        stack: ["Python", "SQL", "Google API"]
-      },
-      {
-        title: "FPL Analytics",
-        period: "Side Project",
-        role: "Sports Analytics",
-        linkText: "",
-        href: "",
-        description:
-          "Expected points model and squad optimizer for Fantasy Premier League powered by official API feeds and historical match statistics.",
-        stack: ["Python", "PostgreSQL", "Optimization"]
       }
     ],
     skills: [
@@ -386,7 +349,7 @@ window.RESUME_CONTENT = {
       },
       {
         group: "Analytics & ML",
-        items: ["Python", "pandas / NumPy / SciPy", "A/B Testing", "Forecasting", "CatBoost", "LLM Workflows"]
+        items: ["Python", "pandas / NumPy / SciPy", "A/B Testing", "Forecasting", "Bayesian Modeling", "CatBoost", "LLM Workflows"]
       },
       {
         group: "BI & Orchestration",
@@ -416,7 +379,7 @@ window.RESUME_CONTENT = {
         }
       ],
       languagesLabel: "Languages",
-      languagesValue: "Russian — Native · English — B1 (Intermediate)"
+      languagesValue: "Russian (Native) · English"
     }
   }
 };

@@ -295,7 +295,6 @@
               <h1 class="hero-name"><a href="#about">${escapeHtml(data.header.name)}</a></h1>
               <h2 class="hero-role">${escapeHtml(data.header.role)}</h2>
               <p class="hero-tagline">${escapeHtml(data.header.tagline)}</p>
-              <p class="print-summary">${escapeHtml(data.header.printSummary)}</p>
             </div>
             <ul class="print-contacts">${printContactsHtml}</ul>
           </div>
