@@ -492,6 +492,35 @@ ul {
   color: var(--text);
 }
 
+.card-links {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.card-inline-link {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--accent);
+  transition: color 0.15s ease;
+}
+
+.card-inline-link:hover,
+.card-inline-link:focus-visible {
+  color: var(--text-bright);
+  outline: none;
+}
+
+.card-inline-link:hover .arrow-icon {
+  transform: translate(2px, -2px);
+}
+
 /* Teal pill tags */
 .tag-list {
   margin-top: 12px;
@@ -909,6 +938,17 @@ body.modal-open {
     font-size: 8.7pt;
     line-height: 1.35;
     color: #334155 !important;
+  }
+
+  .card-links {
+    margin-top: 3px;
+    gap: 10px;
+  }
+
+  .card-inline-link {
+    font-size: 8.2pt;
+    color: #0f766e !important;
+    text-decoration: underline;
   }
 
   .card .tag-list {

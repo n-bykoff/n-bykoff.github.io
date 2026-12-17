@@ -140,6 +140,15 @@
           Array.isArray(proj.bullets) && proj.bullets.length > 0
             ? `<ul class="card-bullets">${proj.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>`
             : `<p class="card-desc">${escapeHtml(proj.description)}</p>`;
+        const extraLinksHtml =
+          Array.isArray(proj.extraLinks) && proj.extraLinks.length > 0
+            ? `<ul class="card-links">${proj.extraLinks
+                .map(
+                  (lnk) =>
+                    `<li><a class="card-inline-link" href="${escapeHtml(lnk.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(lnk.label)}${ICONS.arrowUpRight}</a></li>`
+                )
+                .join("")}</ul>`
+            : "";
         const stackHtml = (proj.stack || [])
           .map((tag) => `<li class="tag">${escapeHtml(tag)}</li>`)
           .join("");
@@ -154,6 +163,7 @@
               <h3 class="card-title">${titleHtml}</h3>
               ${subMetaHtml ? `<p class="card-context">${subMetaHtml}</p>` : ""}
               ${bodyHtml}
+              ${extraLinksHtml}
               ${stackHtml ? `<ul class="tag-list" data-stack-label="${escapeHtml(stackLabel)}">${stackHtml}</ul>` : ""}
             </div>
           </article>

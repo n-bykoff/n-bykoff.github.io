@@ -136,8 +136,11 @@ window.RESUME_CONTENT = {
         role: "Founder & Product Developer",
         linkText: "squashsubbotnik.ru",
         href: "https://squashsubbotnik.ru",
+        extraLinks: [
+          { label: "Рейтинг игроков", href: "https://squashsubbotnik.ru/rating" }
+        ],
         description:
-          "Платформа для сквош-клубов и турниров: 2 100+ игроков, 1 100+ проведённых событий, 70 000+ матчей и 134 000+ геймов в 14 клубах из 8 городов. Бэкенд (FastAPI, PostgreSQL, Redis), веб-приложение и админ-панель (React), турнирный движок, аналитика посещаемости и удержания, а также рейтинговая и прогнозная модель (точность прогноза 82% — 255 из 311 матчей — против 60% у базового посева на турнире с 345 участниками).",
+          "Платформа для сквош-клубов и турниров: 2 100+ игроков, 1 100+ проведённых событий, 70 000+ матчей и 134 000+ геймов в 14 клубах из 8 городов. Бэкенд (FastAPI, PostgreSQL, Redis), веб-приложение и админ-панель (React), турнирный движок, аналитика посещаемости и удержания, а также рейтинговая и прогнозная модель (точность прогноза 82% — 255 из 311 матчей — против 60% у базового посева на крупнейшем ежегодном сквош-турнире в России с 345 участниками).",
         stack: ["FastAPI", "React", "PostgreSQL", "Redis"]
       },
       {
@@ -329,8 +332,11 @@ window.RESUME_CONTENT = {
         role: "Founder & Product Developer",
         linkText: "squashsubbotnik.ru",
         href: "https://squashsubbotnik.ru",
+        extraLinks: [
+          { label: "Player Rating", href: "https://squashsubbotnik.ru/rating" }
+        ],
         description:
-          "Squash club and tournament platform powering 2,100+ players, 1,100+ completed events, 70,000+ matches, and 134,000+ games across 14 clubs in 8 cities. Built backend (FastAPI, PostgreSQL, Redis), web app and admin panel (React), tournament engine, attendance and retention analytics, plus a rating and match-prediction model (82% accuracy — 255/311 matches — vs 60% baseline seeding in a 345-player tournament).",
+          "Squash club and tournament platform powering 2,100+ players, 1,100+ completed events, 70,000+ matches, and 134,000+ games across 14 clubs in 8 cities. Built backend (FastAPI, PostgreSQL, Redis), web app and admin panel (React), tournament engine, attendance and retention analytics, plus a rating and match-prediction model (82% accuracy — 255/311 matches — vs 60% baseline seeding at Russia's largest annual squash tournament with 345 players).",
         stack: ["FastAPI", "React", "PostgreSQL", "Redis"]
       },
       {
