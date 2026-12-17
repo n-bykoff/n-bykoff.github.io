@@ -122,7 +122,7 @@ window.RESUME_CONTENT = {
         linkText: "",
         href: "",
         bullets: [
-          "Разработал и развиваю BI-платформу из 15+ дашбордов в Yandex DataLens для большинства спортивных и бизнес-направлений клуба — главной команды, медицинского штаба, аналитиков академии, селекционного отдела, коммерции и билетного департамента (KPI против топ-6 РПЛ, билетная аналитика и прогноз посещаемости, скаутинг, послематчевые и медицинские отчёты, продажи и CRM).",
+          "Разработал и развиваю BI-платформу из 15+ дашбордов в Yandex DataLens для большинства спортивных и бизнес-направлений клуба — главной команды, медицинского штаба, аналитиков академии, селекционного отдела, коммерции и билетного департамента (KPI-дашборд, билетная аналитика и прогноз посещаемости, скаутинг, послематчевые и медицинские отчёты, продажи и CRM).",
           "Спроектировал и разработал с нуля веб-платформу для селекционной службы (React, FastAPI, PostgreSQL, Docker): поиск и сравнение игроков на данных Wyscout, SkillCorner, VAEP и Transfermarkt, профили игроков, воронка кандидатов, шортлисты и отчёты скаутов.",
           "Построил аналитические витрины в PostgreSQL поверх спортивного озера данных и зеркал CRM/интернет-магазина с оркестрацией обновлений в Apache Airflow.",
           "Автоматизировал сборку, резервное копирование и перенос дашбордов на self-hosted DataLens через Python и API; создал единую дизайн-систему кастомных JS/SVG-виджетов."
@@ -315,7 +315,7 @@ window.RESUME_CONTENT = {
         linkText: "",
         href: "",
         bullets: [
-          "Built and maintain a BI platform of 15+ Yandex DataLens dashboards serving most sporting and commercial departments — first team, medical staff, academy analysts, scouting, commercial, and ticketing teams (club KPIs vs top-6 league peers, ticketing and attendance forecasting, scouting, post-match and medical reports, merchandise sales, and CRM).",
+          "Built and maintain a BI platform of 15+ Yandex DataLens dashboards serving most sporting and commercial departments — first team, medical staff, academy analysts, scouting, commercial, and ticketing teams (KPI dashboard, ticketing and attendance forecasting, scouting, post-match and medical reports, merchandise sales, and CRM).",
           "Designed and built an end-to-end web platform for the scouting department (React, FastAPI, PostgreSQL, Docker): player search and comparison on Wyscout, SkillCorner, VAEP, and Transfermarkt data, player profiles, candidate pipelines, shortlists, and scout reports.",
           "Architected PostgreSQL analytical marts on top of the sports data lake and replicated CRM and e-commerce data, orchestrated via Apache Airflow.",
           "Automated dashboard provisioning, backups, and migration to self-hosted DataLens via Python and APIs; established a shared design system for custom JS/SVG widgets."
