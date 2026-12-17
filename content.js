@@ -66,7 +66,7 @@ window.RESUME_CONTENT = {
         context: "Команда аналитики контента",
         badge: "",
         bullets: [
-          "Спроектировал и перевёл в регулярный процесс систему оценки эффективности инвестиций в контент на когорте 16 000+ тайтлов: разработал единую методологию, аналитические витрины и связку каталога с финансовым учётом; на этой основе готовлю регулярные отчёты для CEO и генерального продюсера.",
+          "Отвечаю за методологию расчёта ключевых контентных метрик (ROI инвестиций в контент, привлечение и удержание пользователей контентом): спроектировал и перевёл в регулярный процесс систему оценки эффективности инвестиций на когорте 16 000+ тайтлов с аналитическими витринами и связкой каталога с финансовым учётом; готовлю регулярные отчёты для CEO и генерального продюсера.",
           "Совместно с ML-командой выстроил прогнозирование привлечения, удержания и смотрения на горизонтах 1, 2 и 5 лет (медианный MAPE ~3,5% по каталогу и отклонение ≤3% на уровне портфеля) для оценки контентных контрактов и премьер; подготовил статистический бенчмарк для ML-команды.",
           "Проводил экономическую оценку партнёрских и премиальных подписок: раскладывал вклад в привлечение и удержание, выявил пересечения прав (до двух третей смотрения по одному из контрактов) и зоны неэффективных затрат; исследовал кросс-промо в спортивных трансляциях, влияние обложек и гало-эффект франшиз.",
           "Разработал внутренний веб-инструмент Superset Migrator (REST API Apache Superset, проверка совместимости типов ClickHouse через sqlglot, dry-run SQL и откат снапшотов), сократив массовые правки и миграции дашбордов с часов ручной работы до минут.",
@@ -83,7 +83,7 @@ window.RESUME_CONTENT = {
         bullets: [
           "Исследовал воронку онбординга селлеров и выявил ключевые узкие места: внедрённые по итогам анализа продуктовые доработки повысили конверсию в заполнение профиля продавца на 7%, а заполняемость карточек товаров — на 15%.",
           "Оценивал востребованность партнёрских API-инструментов среди продавцов и эффективность загрузки карточек с других маркетплейсов, формировал рекомендации по развитию интеграций.",
-          "Анализировал показатели качества продавцов, мониторил ключевые B2B-метрики и оценивал продуктовые доработки через A/B-эксперименты."
+          "Анализировал показатели качества продавцов, мониторил ключевые B2B-метрики и оценивал продуктовые доработки через A/B-эксперименты; менторил junior-аналитика."
         ],
         stack: ["SQL", "ClickHouse", "A/B Testing", "Yandex DataLens"]
       },
@@ -96,7 +96,7 @@ window.RESUME_CONTENT = {
         bullets: [
           "Проанализировал и оптимизировал настройки логистики в кабинете продавца — совместная работа с продуктом позволила сократить средние сроки доставки Ozon Global на 7 дней.",
           "Построил систему регулярной отчётности по качеству и логистике продавцов в Tableau, разработал сегментацию селлеров для контроля ключевых метрик.",
-          "Создал внутренние аналитические инструменты для операционистов команды качества и оценивал внедрение логистических и продуктовых изменений через A/B-тестирование."
+          "Создал внутренние аналитические инструменты для операционистов команды качества, оценивал внедрение логистических и продуктовых изменений через A/B-тестирование и менторил 2 стажёров и junior-аналитиков."
         ],
         stack: ["Python", "SQL", "Vertica", "PostgreSQL", "Tableau", "A/B Testing"]
       },
@@ -262,9 +262,9 @@ window.RESUME_CONTENT = {
         context: "Content Analytics Team · Streaming Platform",
         badge: "",
         bullets: [
-          "Developed and operationalized a content investment evaluation framework across 16,000+ titles, uniting analytical methodology, data marts, and catalog-to-accounting linkage; deliver recurring executive reports for the CEO and Chief Producer.",
-          "Built short- and long-term forecasting for acquisition, retention, and viewership across 1-, 2-, and 5-year horizons (median ~3.5% MAPE across catalog titles, ≤3% portfolio-level deviation) to evaluate content acquisitions and premieres, and established a statistical benchmark for the ML team.",
-          "Evaluated partner and premium subscription economics: quantified acquisition and retention contribution, uncovered rights overlap (up to two-thirds of viewing on a key contract) and spending inefficiencies; ran product studies on sports cross-promo, cover art impact, and franchise halo effects.",
+          "Own the analytical methodology for core content metrics (content ROI, user acquisition, and content-driven retention): developed and operationalized a content investment evaluation framework across 16,000+ titles uniting data marts and integration of catalog and financial data; deliver recurring executive reports for the CEO and Chief Producer.",
+          "Partnered with the ML team to build short- and long-term forecasting for acquisition, retention, and viewership across 1-, 2-, and 5-year horizons (median MAPE of approximately 3.5% across catalog titles, ≤3% portfolio-level forecast error) to evaluate content acquisitions and premieres, and established a statistical benchmark for the ML team.",
+          "Evaluated partner and premium subscription economics: quantified acquisition and retention contribution, uncovered rights overlap (up to two-thirds of viewing on a key contract) and spending inefficiencies; ran product studies on cross-promotion during sports broadcasts, cover art impact, and franchise halo effects.",
           "Built an internal web tool, Superset Migrator (Apache Superset REST API, ClickHouse type checks via sqlglot, SQL dry-run, and one-click snapshot rollback), cutting bulk dashboard edits and dataset migrations from hours of manual work to minutes.",
           "Migrated recurring content reporting from legacy scripts to documented ClickHouse data marts, optimized resource-intensive viewership queries (cutting runtime from ~1 hour to a few minutes), and resolved data source discrepancies."
         ],
@@ -277,9 +277,9 @@ window.RESUME_CONTENT = {
         context: "B2B Analytics Team · E-commerce Marketplace",
         badge: "",
         bullets: [
-          "Analyzed the seller onboarding funnel and pinpointed drop-off bottlenecks: product changes driven by the analysis lifted seller profile completion conversion by 7% and product listing completeness by 15%.",
+          "Analyzed the seller onboarding funnel and pinpointed drop-off bottlenecks: product changes driven by the analysis lifted seller profile completion rate by 7% and product listing completeness by 15%.",
           "Evaluated seller adoption of partner API tools and cross-marketplace catalog import flows, driving product improvements for external integrations.",
-          "Monitored seller quality KPIs and core B2B metrics, evaluating feature rollouts through A/B experiments."
+          "Monitored seller quality KPIs and core B2B metrics, evaluating feature rollouts through A/B experiments; mentored a junior analyst."
         ],
         stack: ["SQL", "ClickHouse", "A/B Testing", "Yandex DataLens"]
       },
@@ -292,7 +292,7 @@ window.RESUME_CONTENT = {
         bullets: [
           "Reduced average Ozon Global cross-border delivery times by 7 days by partnering with Product to optimize seller logistics settings.",
           "Built recurring seller quality and logistics reporting in Tableau and designed seller segmentation to prioritize quality operations.",
-          "Developed internal analytical tools for quality operations specialists and evaluated logistics and product changes via A/B testing."
+          "Developed internal analytical tools for quality operations specialists, evaluated logistics and product changes via A/B testing, and mentored 2 intern and junior analysts."
         ],
         stack: ["Python", "SQL", "Vertica", "PostgreSQL", "Tableau", "A/B Testing"]
       },
@@ -301,10 +301,10 @@ window.RESUME_CONTENT = {
         role: "Python Developer & Data Engineer",
         period: "Jan 2021 — Aug 2021",
         context: "Financial Data",
-        badge: "Part-time",
+        badge: "Project-based",
         bullets: [
           "Built web scraping and parsing pipelines for U.S. Securities and Exchange Commission (SEC) filings.",
-          "Designed a relational PostgreSQL schema for storing and downstream querying of extracted financial records."
+          "Designed a relational PostgreSQL schema for storing and analytical querying of extracted financial records."
         ],
         stack: ["Python", "Selenium", "PostgreSQL"]
       }
@@ -336,7 +336,7 @@ window.RESUME_CONTENT = {
           { label: "Player Rating", href: "https://squashsubbotnik.ru/rating" }
         ],
         description:
-          "Squash club and tournament platform powering 2,100+ players, 1,100+ completed events, 70,000+ matches, and 134,000+ games across 14 clubs in 8 cities. Built backend (FastAPI, PostgreSQL, Redis), web app and admin panel (React), tournament engine, attendance and retention analytics, plus a rating and match-prediction model (82% accuracy — 255/311 matches — vs 60% baseline seeding at Russia's largest annual squash tournament with 345 players).",
+          "Squash club and tournament platform serving 2,100+ players, 1,100+ completed events, 70,000+ matches, and 134,000+ games across 14 clubs in 8 cities. Built backend (FastAPI, PostgreSQL, Redis), web app and admin panel (React), tournament engine, attendance and retention analytics, plus a rating and match-prediction model (82% accuracy — 255/311 matches — vs 60% baseline seeding at Russia's largest annual squash tournament with 345 players).",
         stack: ["FastAPI", "React", "PostgreSQL", "Redis"]
       },
       {
@@ -350,7 +350,7 @@ window.RESUME_CONTENT = {
         videoLabel: "Watch demo",
         videoTitle: "Racket Vision — Demo",
         description:
-          "Computer vision tool for squash match video analysis: ball, player, and stroke-type tracking paired with a web interface for reviewing match sequences.",
+          "Computer vision tool for squash match video analysis: ball and player tracking, stroke classification, paired with a web interface for reviewing match sequences.",
         stack: ["Python", "Computer Vision", "Web UI"]
       }
     ],
@@ -390,8 +390,8 @@ window.RESUME_CONTENT = {
           degree: "Machine Learning Engineer · A/B Testing Simulator"
         }
       ],
-      languagesLabel: "",
-      languagesValue: ""
+      languagesLabel: "Languages",
+      languagesValue: "Russian — Native · English — B1 (Intermediate)"
     }
   }
 };

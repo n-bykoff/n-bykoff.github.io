@@ -22,7 +22,9 @@ const ICONS = {
   arrowUpRight:
     '<svg class="arrow-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>',
   play:
-    '<svg class="play-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>'
+    '<svg class="play-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>',
+  download:
+    '<svg class="download-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>'
 };
 
 function escapeHtml(str) {
@@ -170,6 +172,8 @@ function renderSkills(groups) {
 
 function renderBody({ lang, data, ruHref, enHref, assetPrefix = "" }) {
   const stackLabel = lang === "ru" ? "Стек:" : "Stack:";
+  const pdfFilename = lang === "ru" ? "Nikita_Bykov_CV_RU.pdf" : "Nikita_Bykov_CV_EN.pdf";
+  const pdfHref = `${assetPrefix}assets/${pdfFilename}`;
 
   const navHtml = data.ui.nav
     .map(
@@ -248,10 +252,10 @@ function renderBody({ lang, data, ruHref, enHref, assetPrefix = "" }) {
               <a class="lang-btn" href="${escapeHtml(ruHref)}" data-lang="ru"${lang === "ru" ? ' aria-current="page"' : ""}>RU</a>
               <a class="lang-btn" href="${escapeHtml(enHref)}" data-lang="en"${lang === "en" ? ' aria-current="page"' : ""}>EN</a>
             </div>
-            <button type="button" class="pdf-btn" id="print-btn">
+            <a class="pdf-btn" href="${escapeHtml(pdfHref)}" download="${escapeHtml(pdfFilename)}">
               <span>${escapeHtml(data.ui.printLabel)}</span>
-              ${ICONS.arrowUpRight}
-            </button>
+              ${ICONS.download}
+            </a>
           </div>
         </div>
       </header>

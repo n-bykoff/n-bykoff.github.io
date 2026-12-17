@@ -269,6 +269,16 @@ ul {
   transform: translate(3px, -3px);
 }
 
+.download-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  transition: transform 0.18s ease;
+}
+
+.pdf-btn:hover .download-icon {
+  transform: translateY(2px);
+}
+
 /* Right scrolling content */
 .content {
   width: 55%;
@@ -767,6 +777,7 @@ body.modal-open {
   .side-nav,
   .sidebar-footer,
   .arrow-icon,
+  .download-icon,
   .play-icon,
   .video-hint,
   .video-modal,
