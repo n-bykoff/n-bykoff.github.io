@@ -91,7 +91,7 @@ window.RESUME_CONTENT = {
         company: "Ozon (Ozon Global)",
         role: "Аналитик",
         period: "Апр 2021 — май 2024",
-        context: "Отдел качества Ozon Global · Стажёр-аналитик данных → Аналитик данных → Аналитик",
+        context: "Отдел качества Ozon Global · Стажёр-аналитик данных → Аналитик",
         badge: "",
         bullets: [
           "Проанализировал и оптимизировал настройки логистики в кабинете продавца — совместная работа с продуктом позволила сократить средние сроки доставки Ozon Global на 7 дней.",
@@ -147,6 +147,9 @@ window.RESUME_CONTENT = {
         role: "Computer Vision",
         linkText: "",
         href: "",
+        videoSrc: "assets/racket-vision-demo.mp4",
+        videoLabel: "Смотреть демо",
+        videoTitle: "Racket Vision — демо",
         description:
           "Инструмент компьютерного зрения для анализа видео сквош-матчей: трекинг мяча, игроков и типов ударов, веб-интерфейс для разбора игровых эпизодов.",
         stack: ["Python", "Computer Vision", "Web UI"]
@@ -337,6 +340,9 @@ window.RESUME_CONTENT = {
         role: "Computer Vision",
         linkText: "",
         href: "",
+        videoSrc: "assets/racket-vision-demo.mp4",
+        videoLabel: "Watch demo",
+        videoTitle: "Racket Vision — Demo",
         description:
           "Computer vision tool for squash match video analysis: ball, player, and stroke-type tracking paired with a web interface for reviewing match episodes.",
         stack: ["Python", "Computer Vision", "Web UI"]

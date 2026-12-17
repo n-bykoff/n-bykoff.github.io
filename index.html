@@ -173,7 +173,7 @@
                 <span class="card-dot">·</span>
                 <span class="card-company">Ozon (Ozon Global)</span>
               </h3>
-              <p class="card-context">Отдел качества Ozon Global · Стажёр-аналитик данных → Аналитик данных → Аналитик</p>
+              <p class="card-context">Отдел качества Ozon Global · Стажёр-аналитик данных → Аналитик</p>
               <ul class="card-bullets"><li>Проанализировал и оптимизировал настройки логистики в кабинете продавца — совместная работа с продуктом позволила сократить средние сроки доставки Ozon Global на 7 дней.</li><li>Построил систему регулярной отчётности по качеству и логистике продавцов в Tableau, разработал сегментацию селлеров для контроля ключевых метрик.</li><li>Создал внутренние аналитические инструменты для операционистов команды качества и оценивал внедрение логистических и продуктовых изменений через A/B-тестирование.</li></ul>
               <ul class="tag-list" data-stack-label="Стек:"><li class="tag">Python</li><li class="tag">SQL</li><li class="tag">Vertica</li><li class="tag">PostgreSQL</li><li class="tag">Tableau</li><li class="tag">A/B Testing</li></ul>
             </div>
@@ -225,14 +225,14 @@
               <ul class="tag-list" data-stack-label="Стек:"><li class="tag">FastAPI</li><li class="tag">React</li><li class="tag">PostgreSQL</li><li class="tag">Redis</li></ul>
             </div>
           </article>
-          <article class="card proj-card">
+          <article class="card proj-card is-linked">
             <header class="card-meta">
               <span class="card-period">Pet-проект</span>
               
             </header>
             <div class="card-body">
-              <h3 class="card-title"><span>Racket Vision</span></h3>
-              <p class="card-context">Computer Vision</p>
+              <h3 class="card-title"><button type="button" class="card-link-title card-video-trigger" data-video-src="assets/racket-vision-demo.mp4" data-video-title="Racket Vision — демо" aria-haspopup="dialog">Racket Vision<svg class="play-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg></button></h3>
+              <p class="card-context">Computer Vision<span class="video-hint"> · Смотреть демо</span></p>
               <p class="card-desc">Инструмент компьютерного зрения для анализа видео сквош-матчей: трекинг мяча, игроков и типов ударов, веб-интерфейс для разбора игровых эпизодов.</p>
               <ul class="tag-list" data-stack-label="Стек:"><li class="tag">Python</li><li class="tag">Computer Vision</li><li class="tag">Web UI</li></ul>
             </div>
@@ -304,6 +304,19 @@
           </div>
         </section>
       </main>
+  </div>
+
+  <div class="video-modal" id="video-modal" role="dialog" aria-modal="true" aria-labelledby="video-modal-title" hidden>
+    <div class="video-modal-backdrop" data-modal-close></div>
+    <div class="video-modal-dialog">
+      <header class="video-modal-header">
+        <h3 class="video-modal-title" id="video-modal-title"></h3>
+        <button type="button" class="video-modal-close" data-modal-close aria-label="Закрыть видео">&times;</button>
+      </header>
+      <div class="video-modal-stage">
+        <video class="video-modal-player" id="video-modal-player" controls playsinline preload="none"></video>
+      </div>
+    </div>
   </div>
 
   <script src="content.js"></script>

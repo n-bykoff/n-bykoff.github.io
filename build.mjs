@@ -20,7 +20,9 @@ const ICONS = {
   email:
     '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg>',
   arrowUpRight:
-    '<svg class="arrow-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>'
+    '<svg class="arrow-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>',
+  play:
+    '<svg class="play-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>'
 };
 
 function escapeHtml(str) {
@@ -92,20 +94,30 @@ function renderExperience(items, stackLabel) {
     .join("");
 }
 
-function renderProjects(items, stackLabel) {
+function renderProjects(items, stackLabel, assetPrefix = "") {
   return items
     .map((proj) => {
       const hasLink = Boolean(proj.href);
+      const hasVideo = Boolean(proj.videoSrc);
+      const isInteractive = hasLink || hasVideo;
+      const resolvedVideoSrc = hasVideo ? `${assetPrefix}${proj.videoSrc}` : "";
       const badgeHtml = proj.badge
         ? `<span class="card-badge">${escapeHtml(proj.badge)}</span>`
         : "";
       const titleHtml = hasLink
         ? `<a class="card-link-title" href="${escapeHtml(proj.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(proj.title)}${ICONS.arrowUpRight}</a>`
-        : `<span>${escapeHtml(proj.title)}</span>`;
-      const subMetaHtml = [proj.role, proj.linkText]
+        : hasVideo
+          ? `<button type="button" class="card-link-title card-video-trigger" data-video-src="${escapeHtml(resolvedVideoSrc)}" data-video-title="${escapeHtml(proj.videoTitle || proj.title)}" aria-haspopup="dialog">${escapeHtml(proj.title)}${ICONS.play}</button>`
+          : `<span>${escapeHtml(proj.title)}</span>`;
+      const baseMetaHtml = [proj.role, proj.linkText]
         .filter(Boolean)
         .map(escapeHtml)
         .join(" · ");
+      const videoHintHtml =
+        hasVideo && proj.videoLabel
+          ? `<span class="video-hint">${baseMetaHtml ? " · " : ""}${escapeHtml(proj.videoLabel)}</span>`
+          : "";
+      const subMetaHtml = `${baseMetaHtml}${videoHintHtml}`;
       const bodyHtml =
         Array.isArray(proj.bullets) && proj.bullets.length > 0
           ? `<ul class="card-bullets">${proj.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>`
@@ -115,7 +127,7 @@ function renderProjects(items, stackLabel) {
         .join("");
 
       return `
-          <article class="card proj-card${hasLink ? " is-linked" : ""}">
+          <article class="card proj-card${isInteractive ? " is-linked" : ""}">
             <header class="card-meta">
               <span class="card-period">${escapeHtml(formatPeriod(proj.period))}</span>
               ${badgeHtml}
@@ -146,7 +158,7 @@ function renderSkills(groups) {
     .join("");
 }
 
-function renderBody({ lang, data, ruHref, enHref }) {
+function renderBody({ lang, data, ruHref, enHref, assetPrefix = "" }) {
   const stackLabel = lang === "ru" ? "Стек:" : "Stack:";
 
   const navHtml = data.ui.nav
@@ -255,7 +267,7 @@ function renderBody({ lang, data, ruHref, enHref }) {
           <div class="section-header-sticky">
             <h2 class="section-heading">${escapeHtml(data.sections.projects)}</h2>
           </div>
-          <div class="card-list">${renderProjects(data.projects, stackLabel)}</div>
+          <div class="card-list">${renderProjects(data.projects, stackLabel, assetPrefix)}</div>
         </section>
 
         <section class="content-section" id="skills" aria-label="${escapeHtml(data.sections.skills)}">
@@ -323,7 +335,20 @@ function buildPage({ lang, assetPrefix, canonicalUrl, ruHref, enHref, outPath })
 </head>
 <body>
   <div class="spotlight" id="spotlight" aria-hidden="true"></div>
-  <div class="layout" id="resume-root" aria-live="polite">${renderBody({ lang, data, ruHref, enHref })}
+  <div class="layout" id="resume-root" aria-live="polite">${renderBody({ lang, data, ruHref, enHref, assetPrefix })}
+  </div>
+
+  <div class="video-modal" id="video-modal" role="dialog" aria-modal="true" aria-labelledby="video-modal-title" hidden>
+    <div class="video-modal-backdrop" data-modal-close></div>
+    <div class="video-modal-dialog">
+      <header class="video-modal-header">
+        <h3 class="video-modal-title" id="video-modal-title"></h3>
+        <button type="button" class="video-modal-close" data-modal-close aria-label="${lang === "ru" ? "Закрыть видео" : "Close video"}">&times;</button>
+      </header>
+      <div class="video-modal-stage">
+        <video class="video-modal-player" id="video-modal-player" controls playsinline preload="none"></video>
+      </div>
+    </div>
   </div>
 
   <script src="${assetPrefix}content.js"></script>
