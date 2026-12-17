@@ -1,12 +1,13 @@
 (function () {
-  const STORAGE_KEY = "resume_lang";
   const SUPPORTED = ["ru", "en"];
 
   const root = document.getElementById("resume-root");
   const spotlight = document.getElementById("spotlight");
 
   let activeObserver = null;
-  let activeLang = "ru";
+  let activeLang = SUPPORTED.includes(document.documentElement.lang)
+    ? document.documentElement.lang
+    : "ru";
 
   const ICONS = {
     github:
@@ -34,7 +35,11 @@
     return String(str).replace(/\s+(?=\d{4}\b)/g, "\u00A0");
   }
 
-  function detectInitialLang() {
+  function isEnPath() {
+    return /\/en(\/index\.html|\/)?$/.test(window.location.pathname);
+  }
+
+  function getUrlLangOverride() {
     try {
       const params = new URLSearchParams(window.location.search);
       const urlLang = params.get("lang");
@@ -44,15 +49,7 @@
     } catch (_) {
       // ignore URL parsing errors
     }
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (SUPPORTED.includes(saved)) {
-        return saved;
-      }
-    } catch (_) {
-      // ignore storage errors
-    }
-    return "ru";
+    return null;
   }
 
   function renderAboutParagraphs(paragraphs) {
@@ -74,7 +71,7 @@
       .join("");
   }
 
-  function renderExperience(items) {
+  function renderExperience(items, stackLabel) {
     return items
       .map((item) => {
         const badgeHtml = item.badge
@@ -104,7 +101,7 @@
               </h3>
               ${contextHtml}
               <ul class="card-bullets">${bulletsHtml}</ul>
-              <ul class="tag-list" data-stack-label="${activeLang === "ru" ? "Стек:" : "Stack:"}">${stackHtml}</ul>
+              <ul class="tag-list" data-stack-label="${escapeHtml(stackLabel)}">${stackHtml}</ul>
             </div>
           </article>
         `;
@@ -112,7 +109,7 @@
       .join("");
   }
 
-  function renderProjects(items) {
+  function renderProjects(items, stackLabel) {
     return items
       .map((proj) => {
         const hasLink = Boolean(proj.href);
@@ -144,7 +141,7 @@
               <h3 class="card-title">${titleHtml}</h3>
               ${subMetaHtml ? `<p class="card-context">${subMetaHtml}</p>` : ""}
               ${bodyHtml}
-              ${stackHtml ? `<ul class="tag-list" data-stack-label="${activeLang === "ru" ? "Стек:" : "Stack:"}">${stackHtml}</ul>` : ""}
+              ${stackHtml ? `<ul class="tag-list" data-stack-label="${escapeHtml(stackLabel)}">${stackHtml}</ul>` : ""}
             </div>
           </article>
         `;
@@ -206,9 +203,47 @@
     }
   }
 
+  function bindEvents() {
+    const isFileProtocol = window.location.protocol === "file:";
+
+    root.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        const targetLang = btn.dataset.lang;
+        if (!SUPPORTED.includes(targetLang)) return;
+
+        if (isFileProtocol) {
+          e.preventDefault();
+          if (targetLang !== activeLang) {
+            renderResume(targetLang);
+          }
+          return;
+        }
+
+        if (targetLang === activeLang && !getUrlLangOverride()) {
+          e.preventDefault();
+        }
+      });
+    });
+
+    const printBtn = document.getElementById("print-btn");
+    if (printBtn) {
+      printBtn.addEventListener("click", () => window.print());
+    }
+
+    root.querySelectorAll(".side-nav-link").forEach((link) => {
+      link.addEventListener("click", () => setActiveNavLink(link.dataset.section));
+    });
+
+    setupScrollSpy();
+  }
+
   function renderResume(lang) {
     activeLang = SUPPORTED.includes(lang) ? lang : "ru";
     const data = window.RESUME_CONTENT[activeLang] || window.RESUME_CONTENT.ru;
+    const stackLabel = activeLang === "ru" ? "Стек:" : "Stack:";
+    const enPath = isEnPath();
+    const ruHref = enPath ? "../" : "./";
+    const enHref = enPath ? "./" : "en/";
 
     document.documentElement.lang = activeLang;
     document.title = data.meta.title;
@@ -277,8 +312,8 @@
 
           <div class="sidebar-controls">
             <div class="lang-switch" role="group" aria-label="${activeLang === "ru" ? "Выбор языка" : "Language switcher"}">
-              <button type="button" class="lang-btn" data-lang="ru" aria-pressed="${activeLang === "ru"}">RU</button>
-              <button type="button" class="lang-btn" data-lang="en" aria-pressed="${activeLang === "en"}">EN</button>
+              <a class="lang-btn" href="${escapeHtml(ruHref)}" data-lang="ru"${activeLang === "ru" ? ' aria-current="page"' : ""}>RU</a>
+              <a class="lang-btn" href="${escapeHtml(enHref)}" data-lang="en"${activeLang === "en" ? ' aria-current="page"' : ""}>EN</a>
             </div>
             <button type="button" class="pdf-btn" id="print-btn">
               <span>${escapeHtml(data.ui.printLabel)}</span>
@@ -302,14 +337,14 @@
           <div class="section-header-sticky">
             <h2 class="section-heading">${escapeHtml(data.sections.experience)}</h2>
           </div>
-          <div class="card-list">${renderExperience(data.experience)}</div>
+          <div class="card-list">${renderExperience(data.experience, stackLabel)}</div>
         </section>
 
         <section class="content-section" id="projects" aria-label="${escapeHtml(data.sections.projects)}">
           <div class="section-header-sticky">
             <h2 class="section-heading">${escapeHtml(data.sections.projects)}</h2>
           </div>
-          <div class="card-list">${renderProjects(data.projects)}</div>
+          <div class="card-list">${renderProjects(data.projects, stackLabel)}</div>
         </section>
 
         <section class="content-section" id="skills" aria-label="${escapeHtml(data.sections.skills)}">
@@ -352,37 +387,7 @@
       </main>
     `;
 
-    root.querySelectorAll(".lang-btn").forEach((btn) => {
-      btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
-    });
-
-    const printBtn = document.getElementById("print-btn");
-    if (printBtn) {
-      printBtn.addEventListener("click", () => window.print());
-    }
-
-    root.querySelectorAll(".side-nav-link").forEach((link) => {
-      link.addEventListener("click", () => setActiveNavLink(link.dataset.section));
-    });
-
-    setupScrollSpy();
-  }
-
-  function setLanguage(lang) {
-    if (!SUPPORTED.includes(lang) || lang === activeLang) return;
-    try {
-      localStorage.setItem(STORAGE_KEY, lang);
-    } catch (_) {
-      // ignore storage errors
-    }
-    try {
-      const url = new URL(window.location.href);
-      url.searchParams.set("lang", lang);
-      window.history.replaceState({}, "", url.toString());
-    } catch (_) {
-      // ignore history errors on file:// origins
-    }
-    renderResume(lang);
+    bindEvents();
   }
 
   function initSpotlight() {
@@ -422,5 +427,13 @@
   );
 
   initSpotlight();
-  renderResume(detectInitialLang());
+
+  const urlLang = getUrlLangOverride();
+  const hasPrerendered = root && root.children.length > 0;
+
+  if (hasPrerendered && (!urlLang || urlLang === activeLang)) {
+    bindEvents();
+  } else {
+    renderResume(urlLang || activeLang);
+  }
 })();

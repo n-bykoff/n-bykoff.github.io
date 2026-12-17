@@ -204,7 +204,7 @@ window.RESUME_CONTENT = {
         {
           period: "Курсы",
           school: "Karpov.Courses",
-          degree: "Симулятор A/B-тестов"
+          degree: "Инженер машинного обучения · Симулятор A/B-тестов"
         }
       ],
       languagesLabel: "Языки",
@@ -412,7 +412,7 @@ window.RESUME_CONTENT = {
         {
           period: "Courses",
           school: "Karpov.Courses",
-          degree: "A/B Testing Simulator"
+          degree: "Machine Learning Engineer · A/B Testing Simulator"
         }
       ],
       languagesLabel: "Languages",

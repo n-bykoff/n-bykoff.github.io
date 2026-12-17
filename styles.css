@@ -218,6 +218,7 @@ ul {
 }
 
 .lang-btn {
+  display: inline-block;
   appearance: none;
   border: none;
   background: transparent;
@@ -225,13 +226,15 @@ ul {
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 500;
+  line-height: 1.4;
   padding: 4px 10px;
   border-radius: 9999px;
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.lang-btn[aria-pressed="true"] {
+.lang-btn[aria-pressed="true"],
+.lang-btn[aria-current="page"] {
   background: var(--accent-bg);
   color: var(--accent);
 }
