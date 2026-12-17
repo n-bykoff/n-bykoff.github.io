@@ -68,8 +68,8 @@ window.RESUME_CONTENT = {
         bullets: [
           "Спроектировал и перевёл в регулярный процесс систему оценки эффективности инвестиций в контент: разработал единую методологию, аналитические витрины и связку каталога с финансовым учётом на когорте 16 000+ тайтлов.",
           "Проводил экономическую оценку партнёрских и премиальных подписок: раскладывал вклад в привлечение и удержание, выявил пересечения прав (до двух третей смотрения по одному из контрактов) и зоны неэффективных затрат; исследовал кросс-промо в спортивных трансляциях, влияние обложек и гало-эффект франшиз.",
-          "Разрабатывал модели долгосрочного (до 5 лет) и оперативного прогнозирования смотрения и аудитории: иерархическая байесовская модель снизила MAPE на 33% и подняла покрытие интервалов с 39% до 74%, а прозрачный статистический бейзлайн на 360+ тайтлах стал ориентиром для ML-команды (CatBoost).",
-          "Перевёл ключевую регулярную отчётность с legacy-скриптов на документированные витрины ClickHouse и Apache Airflow, ускорил тяжёлый расчёт витрины смотрения почти в 10 раз (с 54 до 5,5 мин) и устранил скрытые расхождения в источниках.",
+          "Строил модели долгосрочного и оперативного прогнозирования смотрения и уникальных зрителей для оценки контентных контрактов и премьер, подготовил базовый бенчмарк для ML-команды.",
+          "Перевёл регулярную отчётность по контенту с legacy-скриптов на документированные витрины ClickHouse, оптимизировал тяжёлые запросы смотрения (ускорение расчёта с ~1 часа до нескольких минут) и устранил расхождения в источниках.",
           "Разработал внутренний веб-инструмент Superset Migrator (REST API Apache Superset, проверка совместимости типов ClickHouse через sqlglot, dry-run SQL и откат снапшотов), который кратно ускорил массовые правки и миграции дашбордов для BI-команды."
         ],
         stack: ["SQL", "ClickHouse", "Python", "Apache Airflow", "Apache Superset", "A/B Testing", "CatBoost"]
@@ -159,7 +159,7 @@ window.RESUME_CONTENT = {
       },
       {
         group: "Аналитика и ML",
-        items: ["Python", "pandas / NumPy / SciPy", "A/B Testing", "Прогнозирование", "Байесовское моделирование", "CatBoost", "LLM-пайплайны"]
+        items: ["Python", "pandas / NumPy / SciPy", "A/B Testing", "Прогнозирование", "CatBoost", "LLM-пайплайны"]
       },
       {
         group: "BI и оркестрация",
@@ -258,8 +258,8 @@ window.RESUME_CONTENT = {
         bullets: [
           "Designed and scaled a recurring content investment efficiency framework: built unified analytical methodology, data marts, and automated catalog-to-accounting linkage across 16,000+ titles.",
           "Evaluated partner and premium subscription economics: quantified acquisition and retention contribution, uncovered rights overlaps (up to two-thirds of viewing on a key contract) and cost inefficiencies; ran product studies on sports cross-promo, cover art impact, and franchise halo effects.",
-          "Built long-term (up to 5-year) and in-flight viewership and audience forecasting models: a hierarchical Bayesian model reduced MAPE by 33% and raised interval coverage from 39% to 74%, while a transparent statistical baseline across 360+ titles set the benchmark for the ML team (CatBoost).",
-          "Migrated core recurring reporting from legacy scripts to documented ClickHouse and Apache Airflow marts, accelerating heavy viewing mart computations nearly 10x (54 min to 5.5 min) and resolving silent data discrepancies.",
+          "Built long-term and in-flight viewership and unique-viewer forecasting models to evaluate content contracts and premieres, and established a transparent benchmark for the ML team.",
+          "Migrated recurring content reporting from legacy scripts to documented ClickHouse data marts, optimized heavy viewing queries (cutting runtime from ~1 hour to a few minutes), and resolved data source discrepancies.",
           "Built an internal web tool, Superset Migrator (Apache Superset REST API, ClickHouse type checks via sqlglot, SQL dry-run, and one-click snapshot rollback), dramatically speeding up bulk dashboard edits and dataset migrations for the BI team."
         ],
         stack: ["SQL", "ClickHouse", "Python", "Apache Airflow", "Apache Superset", "A/B Testing", "CatBoost"]
@@ -349,7 +349,7 @@ window.RESUME_CONTENT = {
       },
       {
         group: "Analytics & ML",
-        items: ["Python", "pandas / NumPy / SciPy", "A/B Testing", "Forecasting", "Bayesian Modeling", "CatBoost", "LLM Workflows"]
+        items: ["Python", "pandas / NumPy / SciPy", "A/B Testing", "Forecasting", "CatBoost", "LLM Workflows"]
       },
       {
         group: "BI & Orchestration",
