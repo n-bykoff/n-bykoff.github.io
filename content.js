@@ -223,13 +223,13 @@ window.RESUME_CONTENT = {
       experience: "Experience",
       projects: "Projects & Consulting",
       skills: "Skills & Stack",
-      education: "Education & Languages"
+      education: "Education"
     },
     about: [
       [
         { text: "Data Analyst with a physics & math background (" },
         { text: "MIPT", highlight: true },
-        { text: ") and experience across streaming, e-commerce, and sports analytics. Beyond ad-hoc SQL, I take analytics all the way to production data marts (ClickHouse, PostgreSQL, Airflow), BI ecosystems, and internal web apps (FastAPI, React) without depending on engineering teams." }
+        { text: ") and experience across streaming, e-commerce, and sports analytics. Beyond ad-hoc SQL, I take analytics end-to-end — from data marts (ClickHouse, PostgreSQL, Airflow) to BI ecosystems and internal web apps (FastAPI, React)." }
       ],
       [
         { text: "Currently leading content analytics initiatives at " },
@@ -253,7 +253,7 @@ window.RESUME_CONTENT = {
         company: "Okko",
         role: "Senior Data Analyst",
         period: "Jan 2025 — Present",
-        context: "Content Analytics Team",
+        context: "Content Analytics Team · Streaming Platform",
         badge: "",
         bullets: [
           "Designed and scaled a recurring content investment efficiency framework: built unified analytical methodology, data marts, and automated catalog-to-accounting linkage across 16,000+ titles.",
@@ -268,7 +268,7 @@ window.RESUME_CONTENT = {
         company: "Yandex Market",
         role: "Product Analyst",
         period: "May 2024 — Dec 2024",
-        context: "B2B Analytics Team",
+        context: "B2B Analytics Team · E-commerce Marketplace",
         badge: "",
         bullets: [
           "Analyzed the seller onboarding funnel (registration, profile setup, and catalog listing): identified drop-off bottlenecks and measured the impact of product changes on completion and listing quality.",
@@ -279,12 +279,12 @@ window.RESUME_CONTENT = {
       },
       {
         company: "Ozon (Ozon Global)",
-        role: "Analyst",
+        role: "Data Analyst",
         period: "Apr 2021 — May 2024",
-        context: "Ozon Global Quality Dept · Data Analyst Intern → Data Analyst → Analyst",
+        context: "Cross-border E-commerce · Promoted from Data Analyst Intern",
         badge: "",
         bullets: [
-          "Analyzed and helped optimize seller logistics settings, reducing average Ozon Global delivery times by 7 days.",
+          "Partnered with Product to optimize seller logistics settings, reducing average Ozon Global delivery times by 7 days.",
           "Built recurring seller quality and logistics reporting in Tableau and designed seller segmentation to prioritize quality operations.",
           "Developed internal analytical tools for quality operations specialists and evaluated logistics and product changes via A/B testing."
         ],
@@ -321,7 +321,7 @@ window.RESUME_CONTENT = {
       },
       {
         title: "Squash Subbotnik",
-        period: "Own Product",
+        period: "Indie Product",
         badge: "",
         role: "Product & Full-stack",
         linkText: "squashsubbotnik.ru",
@@ -378,8 +378,8 @@ window.RESUME_CONTENT = {
           degree: "Machine Learning Engineer · A/B Testing Simulator"
         }
       ],
-      languagesLabel: "Languages",
-      languagesValue: "Russian (Native) · English"
+      languagesLabel: "",
+      languagesValue: ""
     }
   }
 };

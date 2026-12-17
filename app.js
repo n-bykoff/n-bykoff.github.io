@@ -374,14 +374,18 @@
               )
               .join("")}
           </div>
-          <div class="card edu-card edu-lang-card">
+          ${
+            data.education.languagesValue
+              ? `<div class="card edu-card edu-lang-card">
             <header class="card-meta">
               <span class="card-period">${escapeHtml(data.education.languagesLabel)}</span>
             </header>
             <div class="card-body">
               <p class="card-desc edu-lang-text">${escapeHtml(data.education.languagesValue)}</p>
             </div>
-          </div>
+          </div>`
+              : ""
+          }
         </section>
       </main>
     `;
