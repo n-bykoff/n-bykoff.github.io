@@ -70,7 +70,7 @@ window.RESUME_CONTENT = {
           "Проводил экономическую оценку партнёрских и премиальных подписок: раскладывал вклад в привлечение и удержание, выявил пересечения прав (до двух третей смотрения по одному из контрактов) и зоны неэффективных затрат; исследовал кросс-промо в спортивных трансляциях, влияние обложек и гало-эффект франшиз.",
           "Строил модели долгосрочного и оперативного прогнозирования смотрения и уникальных зрителей для оценки контентных контрактов и премьер, подготовил базовый бенчмарк для ML-команды.",
           "Перевёл регулярную отчётность по контенту с legacy-скриптов на документированные витрины ClickHouse, оптимизировал тяжёлые запросы смотрения (ускорение расчёта с ~1 часа до нескольких минут) и устранил расхождения в источниках.",
-          "Разработал внутренний веб-инструмент Superset Migrator (REST API Apache Superset, проверка совместимости типов ClickHouse через sqlglot, dry-run SQL и откат снапшотов), который кратно ускорил массовые правки и миграции дашбордов для BI-команды."
+          "Разработал внутренний веб-инструмент Superset Migrator (REST API Apache Superset, проверка совместимости типов ClickHouse через sqlglot, dry-run SQL и откат снапшотов), сократив массовые правки и миграции дашбордов с часов ручной работы до минут."
         ],
         stack: ["SQL", "ClickHouse", "Python", "Apache Airflow", "Apache Superset", "A/B Testing", "CatBoost"]
       },
@@ -260,7 +260,7 @@ window.RESUME_CONTENT = {
           "Evaluated partner and premium subscription economics: quantified acquisition and retention contribution, uncovered rights overlaps (up to two-thirds of viewing on a key contract) and cost inefficiencies; ran product studies on sports cross-promo, cover art impact, and franchise halo effects.",
           "Built long-term and in-flight viewership and unique-viewer forecasting models to evaluate content contracts and premieres, and established a transparent benchmark for the ML team.",
           "Migrated recurring content reporting from legacy scripts to documented ClickHouse data marts, optimized heavy viewing queries (cutting runtime from ~1 hour to a few minutes), and resolved data source discrepancies.",
-          "Built an internal web tool, Superset Migrator (Apache Superset REST API, ClickHouse type checks via sqlglot, SQL dry-run, and one-click snapshot rollback), dramatically speeding up bulk dashboard edits and dataset migrations for the BI team."
+          "Built an internal web tool, Superset Migrator (Apache Superset REST API, ClickHouse type checks via sqlglot, SQL dry-run, and one-click snapshot rollback), cutting bulk dashboard edits and dataset migrations from hours of manual work to minutes."
         ],
         stack: ["SQL", "ClickHouse", "Python", "Apache Airflow", "Apache Superset", "A/B Testing", "CatBoost"]
       },
