@@ -143,7 +143,7 @@ window.RESUME_CONTENT = {
         bullets: [
           "Масштаб продукта: 2 100+ игроков, 1 100+ проведённых событий, 70 000+ матчей и 134 000+ геймов в 14 сквош-клубах из 8 городов.",
           "Спроектировал и разработал платформу end-to-end (FastAPI, PostgreSQL, Redis, React): клиентское веб-приложение, админ-панель, турнирный движок, аналитику посещаемости и удержания.",
-          "Разработал рейтинговую систему и модель прогнозирования матчей: точность 82% (255 из 311 матчей) против 60% у базового посева на крупнейшем ежегодном сквош-турнире в России (345 участников)."
+          "Участвовал в разработке рейтинговой системы и модели прогнозирования матчей: точность 82% (255 из 311 матчей) против 60% у базового посева на крупнейшем ежегодном сквош-турнире в России (345 участников)."
         ],
         stack: ["FastAPI", "React", "PostgreSQL", "Redis"]
       },
@@ -345,7 +345,7 @@ window.RESUME_CONTENT = {
         bullets: [
           "Product scale: platform serving 2,100+ players, 1,100+ completed events, 70,000+ matches, and 134,000+ games across 14 squash clubs in 8 cities.",
           "Architected and built the full-stack platform (FastAPI, PostgreSQL, Redis, React): player web app, admin panel, tournament engine, plus attendance and retention analytics.",
-          "Built the player rating system and match-prediction model: 82% accuracy (255/311 matches) vs 60% baseline seeding at Russia's largest annual squash tournament (345 players)."
+          "Co-developed the player rating system and match-prediction model: 82% accuracy (255/311 matches) vs 60% baseline seeding at Russia's largest annual squash tournament (345 players)."
         ],
         stack: ["FastAPI", "React", "PostgreSQL", "Redis"]
       },
