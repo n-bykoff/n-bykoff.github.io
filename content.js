@@ -66,8 +66,9 @@ window.RESUME_CONTENT = {
         context: "Команда аналитики контента",
         badge: "",
         bullets: [
-          "Отвечаю за методологию расчёта ключевых контентных метрик (ROI инвестиций в контент, привлечение и удержание пользователей контентом): спроектировал и перевёл в регулярный процесс систему оценки эффективности инвестиций на когорте 16 000+ тайтлов с аналитическими витринами и связкой каталога с финансовым учётом; готовлю регулярные отчёты для CEO и генерального продюсера.",
-          "Совместно с ML-командой выстроил прогнозирование привлечения, удержания и смотрения на горизонтах 1, 2 и 5 лет (медианный MAPE ~3,5% по каталогу и отклонение ≤3% на уровне портфеля) для оценки контентных контрактов и премьер; подготовил статистический бенчмарк для ML-команды.",
+          "Отвечаю за методологию ключевых контентных метрик: ROI инвестиций в контент, привлечение и удержание пользователей. Готовлю регулярную аналитическую отчётность для CEO и генерального продюсера.",
+          "Разработал и внедрил систему оценки эффективности контентных инвестиций на когорте 16 000+ тайтлов, объединив аналитические витрины, каталог и данные финансового учёта.",
+          "Совместно с ML-командой выстроил прогнозирование привлечения, удержания и смотрения на горизонтах 1, 2 и 5 лет для оценки контентных контрактов и премьер (медианный MAPE ~3,5% при аппроксимации кривых привлечения и удержания по каталогу, ≤3% ошибка удержания на уровне портфеля в месячном контроле) и подготовил статистический бенчмарк для ML-команды.",
           "Проводил экономическую оценку партнёрских и премиальных подписок: раскладывал вклад в привлечение и удержание, выявил пересечения прав (до двух третей смотрения по одному из контрактов) и зоны неэффективных затрат; исследовал кросс-промо в спортивных трансляциях, влияние обложек и гало-эффект франшиз.",
           "Разработал внутренний веб-инструмент Superset Migrator (REST API Apache Superset, проверка совместимости типов ClickHouse через sqlglot, dry-run SQL и откат снапшотов), сократив массовые правки и миграции дашбордов с часов ручной работы до минут.",
           "Перевёл регулярную отчётность по контенту с legacy-скриптов на документированные витрины ClickHouse, оптимизировал ресурсоёмкие запросы смотрения (ускорение расчёта с ~1 часа до нескольких минут) и устранил расхождения в источниках."
@@ -139,8 +140,11 @@ window.RESUME_CONTENT = {
         extraLinks: [
           { label: "Рейтинг игроков", href: "https://squashsubbotnik.ru/rating" }
         ],
-        description:
-          "Платформа для сквош-клубов и турниров: 2 100+ игроков, 1 100+ проведённых событий, 70 000+ матчей и 134 000+ геймов в 14 клубах из 8 городов. Бэкенд (FastAPI, PostgreSQL, Redis), веб-приложение и админ-панель (React), турнирный движок, аналитика посещаемости и удержания, а также рейтинговая и прогнозная модель (точность прогноза 82% — 255 из 311 матчей — против 60% у базового посева на крупнейшем ежегодном сквош-турнире в России с 345 участниками).",
+        bullets: [
+          "Масштаб продукта: 2 100+ игроков, 1 100+ проведённых событий, 70 000+ матчей и 134 000+ геймов в 14 сквош-клубах из 8 городов.",
+          "Спроектировал и разработал платформу end-to-end (FastAPI, PostgreSQL, Redis, React): клиентское веб-приложение, админ-панель, турнирный движок, аналитику посещаемости и удержания.",
+          "Разработал рейтинговую систему и модель прогнозирования матчей: точность 82% (255 из 311 матчей) против 60% у базового посева на крупнейшем ежегодном сквош-турнире в России (345 участников)."
+        ],
         stack: ["FastAPI", "React", "PostgreSQL", "Redis"]
       },
       {
@@ -153,9 +157,11 @@ window.RESUME_CONTENT = {
         videoSrc: "assets/racket-vision-demo.mp4",
         videoLabel: "Смотреть демо",
         videoTitle: "Racket Vision — демо",
-        description:
-          "Инструмент компьютерного зрения для анализа видео сквош-матчей: трекинг мяча, игроков и типов ударов, веб-интерфейс для разбора игровых эпизодов.",
-        stack: ["Python", "Computer Vision", "Web UI"]
+        bullets: [
+          "Разработал гибридный CV-пайплайн анализа видео сквош-матчей (Python, C++17, 5-кадровая CNN на 75 000+ обучающих примерах): повысил точность детекции мяча с 83,2% до 98,2% на 1 774 контрольных кадрах и довёл F1 детекции моментов удара до 91,7% (±200 мс).",
+          "Реализовал трекинг игроков, классификацию типов ударов, геометрию корта, тепловые карты T-зоны и веб-интерфейс для разметки и покадрового разбора матчей."
+        ],
+        stack: ["Python", "C++17", "PyTorch", "Computer Vision", "Web UI"]
       }
     ],
     skills: [
@@ -262,8 +268,9 @@ window.RESUME_CONTENT = {
         context: "Content Analytics Team · Streaming Platform",
         badge: "",
         bullets: [
-          "Own the analytical methodology for core content metrics (content ROI, user acquisition, and content-driven retention): developed and operationalized a content investment evaluation framework across 16,000+ titles uniting data marts and integration of catalog and financial data; deliver recurring executive reports for the CEO and Chief Producer.",
-          "Partnered with the ML team to build short- and long-term forecasting for acquisition, retention, and viewership across 1-, 2-, and 5-year horizons (median MAPE of approximately 3.5% across catalog titles, ≤3% portfolio-level forecast error) to evaluate content acquisitions and premieres, and established a statistical benchmark for the ML team.",
+          "Own the analytical methodology for core content metrics — content ROI, user acquisition, and content-driven retention — and deliver recurring executive reporting for the CEO and Chief Producer.",
+          "Designed and operationalized a content investment evaluation framework across 16,000+ titles, uniting analytical data marts with the integration of catalog and financial data.",
+          "Partnered with the ML team to build forecasting for user acquisition, retention, and viewership across 1-, 2-, and 5-year contract horizons (median MAPE of approximately 3.5% on catalog acquisition/retention curve fits; ≤3% portfolio-level retention forecast error on monthly actuals) and established a statistical benchmark for the ML team.",
           "Evaluated partner and premium subscription economics: quantified acquisition and retention contribution, uncovered rights overlap (up to two-thirds of viewing on a key contract) and spending inefficiencies; ran product studies on cross-promotion during sports broadcasts, cover art impact, and franchise halo effects.",
           "Built an internal web tool, Superset Migrator (Apache Superset REST API, ClickHouse type checks via sqlglot, SQL dry-run, and one-click snapshot rollback), cutting bulk dashboard edits and dataset migrations from hours of manual work to minutes.",
           "Migrated recurring content reporting from legacy scripts to documented ClickHouse data marts, optimized resource-intensive viewership queries (cutting runtime from ~1 hour to a few minutes), and resolved data source discrepancies."
@@ -292,7 +299,7 @@ window.RESUME_CONTENT = {
         bullets: [
           "Reduced average Ozon Global cross-border delivery times by 7 days by partnering with Product to optimize seller logistics settings.",
           "Built recurring seller quality and logistics reporting in Tableau and designed seller segmentation to prioritize quality operations.",
-          "Developed internal analytical tools for quality operations specialists, evaluated logistics and product changes via A/B testing, and mentored 2 intern and junior analysts."
+          "Developed internal analytical tools for quality operations specialists, evaluated logistics and product changes via A/B testing, and mentored two early-career analysts."
         ],
         stack: ["Python", "SQL", "Vertica", "PostgreSQL", "Tableau", "A/B Testing"]
       },
@@ -335,8 +342,11 @@ window.RESUME_CONTENT = {
         extraLinks: [
           { label: "Player Rating", href: "https://squashsubbotnik.ru/rating" }
         ],
-        description:
-          "Squash club and tournament platform serving 2,100+ players, 1,100+ completed events, 70,000+ matches, and 134,000+ games across 14 clubs in 8 cities. Built backend (FastAPI, PostgreSQL, Redis), web app and admin panel (React), tournament engine, attendance and retention analytics, plus a rating and match-prediction model (82% accuracy — 255/311 matches — vs 60% baseline seeding at Russia's largest annual squash tournament with 345 players).",
+        bullets: [
+          "Product scale: platform serving 2,100+ players, 1,100+ completed events, 70,000+ matches, and 134,000+ games across 14 squash clubs in 8 cities.",
+          "Architected and built the full-stack platform (FastAPI, PostgreSQL, Redis, React): player web app, admin panel, tournament engine, plus attendance and retention analytics.",
+          "Built the player rating system and match-prediction model: 82% accuracy (255/311 matches) vs 60% baseline seeding at Russia's largest annual squash tournament (345 players)."
+        ],
         stack: ["FastAPI", "React", "PostgreSQL", "Redis"]
       },
       {
@@ -349,9 +359,11 @@ window.RESUME_CONTENT = {
         videoSrc: "assets/racket-vision-demo.mp4",
         videoLabel: "Watch demo",
         videoTitle: "Racket Vision — Demo",
-        description:
-          "Computer vision tool for squash match video analysis: ball and player tracking, stroke classification, paired with a web interface for reviewing match sequences.",
-        stack: ["Python", "Computer Vision", "Web UI"]
+        bullets: [
+          "Built a hybrid CV pipeline for squash match video analysis (Python, C++17, 5-frame CNN trained on 75,000+ samples): lifted ball detection hit rate from 83.2% to 98.2% on 1,774 held-out frames and reached 91.7% F1 on shot-contact detection (±200 ms).",
+          "Implemented player tracking, stroke classification, court geometry, T-zone heatmaps, and a web UI for annotation and frame-by-frame match review."
+        ],
+        stack: ["Python", "C++17", "PyTorch", "Computer Vision", "Web UI"]
       }
     ],
     skills: [

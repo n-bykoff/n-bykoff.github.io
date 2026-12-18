@@ -761,7 +761,7 @@ body.modal-open {
 /* Clean light A4 Print / Save PDF mode */
 @page {
   size: A4;
-  margin: 10mm 12mm;
+  margin: 8.5mm 11mm;
 }
 
 @media print {
@@ -769,8 +769,8 @@ body.modal-open {
   body {
     background: #ffffff !important;
     color: #1e293b !important;
-    font-size: 9.2pt;
-    line-height: 1.38;
+    font-size: 8.8pt;
+    line-height: 1.33;
   }
 
   .spotlight,
@@ -797,8 +797,8 @@ body.modal-open {
     max-height: none !important;
     width: 100% !important;
     max-width: none !important;
-    padding: 0 0 12px 0 !important;
-    margin-bottom: 14px !important;
+    padding: 0 0 10px 0 !important;
+    margin-bottom: 11px !important;
     border-bottom: 1.5px solid #cbd5e1;
     gap: 0 !important;
   }
@@ -854,12 +854,12 @@ body.modal-open {
   }
 
   .content-section {
-    margin-bottom: 14px !important;
+    margin-bottom: 11px !important;
   }
 
   .section-header-sticky {
     position: static !important;
-    margin: 0 0 8px 0 !important;
+    margin: 0 0 6px 0 !important;
     padding: 0 0 3px 0 !important;
     background: transparent !important;
     backdrop-filter: none !important;
@@ -875,7 +875,7 @@ body.modal-open {
   }
 
   .card-list {
-    gap: 10px;
+    gap: 8px;
   }
 
   .card {
@@ -933,14 +933,14 @@ body.modal-open {
   }
 
   .card-bullets {
-    margin-top: 4px;
+    margin-top: 3px;
     padding-left: 14px;
   }
 
   .card-bullets li {
-    margin-bottom: 2px;
-    font-size: 8.8pt;
-    line-height: 1.36;
+    margin-bottom: 1.5px;
+    font-size: 8.45pt;
+    line-height: 1.32;
     color: #1e293b !important;
   }
 
