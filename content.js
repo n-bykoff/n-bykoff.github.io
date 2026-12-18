@@ -90,7 +90,7 @@ window.RESUME_CONTENT = {
       },
       {
         company: "Ozon (Ozon Global)",
-        role: "Аналитик",
+        role: "Analyst",
         period: "Апр 2021 — май 2024",
         context: "Отдел качества Ozon Global · Стажёр-аналитик данных → Аналитик",
         badge: "",
@@ -134,7 +134,7 @@ window.RESUME_CONTENT = {
         title: "Сквош Субботник",
         period: "Собственный продукт",
         badge: "",
-        role: "Founder & Product Developer",
+        role: "Co-founder & Product Developer",
         linkText: "squashsubbotnik.ru",
         href: "https://squashsubbotnik.ru",
         extraLinks: [
@@ -336,7 +336,7 @@ window.RESUME_CONTENT = {
         title: "Squash Subbotnik",
         period: "Independent Product",
         badge: "",
-        role: "Founder & Product Developer",
+        role: "Co-founder & Product Developer",
         linkText: "squashsubbotnik.ru",
         href: "https://squashsubbotnik.ru",
         extraLinks: [
